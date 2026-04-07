@@ -1,0 +1,53 @@
+# Vivado 2023.1
+#################
+
+# Vivado project files
+*.jou                 # Journal files
+*.log                 # Log files
+*.str                 # Constraint files (Vivado-specific)
+*.idb                 # IDE data files
+*.vds                 # Vivado design session files
+*.vcs                 # Vivado session files
+*.xpr                 # Vivado project files
+*.runs                # Vivado run directories
+*.svf                 # SVF files (programming files)
+*.bin                 # Binary files
+*.bit                 # Bitstream files
+*.bgn                 # Bitstream generation files
+*.lck                 # Lock files
+
+# Cache files
+*.xcs                 # Cache files (for timing closure)
+*.xrpt                # Report files
+*.map                 # Mapping reports
+*.vpd                 # Vivado persistent data
+*.drc                 # Design Rule Check results
+
+# Simulation files
+*.wdb                 # Waveform database files (for simulation)
+*.vcd                 # Value Change Dump files
+*.fbd                 # Simulation backplane data
+
+# Backup files
+*~                    # Backup files (e.g., Emacs-style backup files)
+*.bak                 # Backup files
+*.swp                 # Swap files (e.g., Vim swap files)
+
+# Vivado generated files for IP cores
+ipcore_dir/           # IP Core directories
+project_name/         # Specific project-generated directories
+
+# Vivado SDK files (if using SDK for embedded development)
+*.launch              # SDK launch configuration files
+*.elf                 # Executable and linkable format files
+*.o                   # Object files
+*.a                   # Archive files
+*.d                   # Dependency files
+
+# Vivado TCF and other runtime files
+*.tcl                 # Tcl scripts (if you don't need to version them)
+*.xct                 # Vivado Tcl configuration files
+
+# Vivado tool-specific folders
+.vivado/              # Vivado temporary data folder
+*.xml                 # Generic XML configuration files
