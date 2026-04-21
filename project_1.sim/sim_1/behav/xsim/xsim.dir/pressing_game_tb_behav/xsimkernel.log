@@ -1,0 +1,7 @@
+Running: xsim.dir/pressing_game_tb_behav/xsimk.exe -simmode gui -wdb pressing_game_tb_behav.wdb -simrunnum 0 -socket 64501
+Design successfully loaded
+Design Loading Memory Usage: 8928 KB (Peak: 8928 KB)
+Design Loading CPU Usage: 0 ms
+Simulation completed
+Simulation Memory Usage: 9572 KB (Peak: 9572 KB)
+Simulation CPU Usage: 0 ms

@@ -1,0 +1,10 @@
+Time resolution is 1 ps
+--- TEST 1: Normal Round, Player 1 (Index 0) Wins ---
+PASS: Player 1 won the round.
+--- TEST 2: Normal Round, Player 3 (Index 2) Wins ---
+--- TEST 3: Simultaneous Tie, Player 2 and 4 ---
+PASS: Tie broken correctly. P2 won.
+--- TEST 4: Early Press FAULT ---
+PASS: Early press detected, FAULT triggered.
+Simulation Complete.
+$finish called at time : 6795 ns : File "C:/4-2/0LAB/DSD/project/project_1/project_1.srcs/sim_1/imports/project_1/pressing_game_tb.v" Line 142

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="impl_1" LaunchPart="xc7a35ticpg236-1L" LaunchTime="1775840827">
+  <File Type="ROUTE-PWR" Name="top_pressing_game_power_routed.rpt"/>
+  <File Type="PA-TCL" Name="top_pressing_game.tcl"/>
+  <File Type="ROUTE-PWR-SUM" Name="top_pressing_game_power_summary_routed.pb"/>
+  <File Type="REPORTS-TCL" Name="top_pressing_game_reports.tcl"/>
+  <File Type="OPT-RQA-PB" Name="top_pressing_game_rqa_opted.pb"/>
+  <File Type="BITSTR-MMI" Name="top_pressing_game.mmi"/>
+  <File Type="OPT-METHODOLOGY-DRC" Name="top_pressing_game_methodology_drc_opted.rpt"/>
+  <File Type="INIT-TIMING" Name="top_pressing_game_timing_summary_init.rpt"/>
+  <File Type="OPT-TIMING" Name="top_pressing_game_timing_summary_opted.rpt"/>
+  <File Type="OPT-DCP" Name="top_pressing_game_opt.dcp"/>
+  <File Type="OPT-DRC" Name="top_pressing_game_drc_opted.rpt"/>
+  <File Type="OPT-HWDEF" Name="top_pressing_game.hwdef"/>
+  <File Type="PWROPT-DCP" Name="top_pressing_game_pwropt.dcp"/>
+  <File Type="PWROPT-DRC" Name="top_pressing_game_drc_pwropted.rpt"/>
+  <File Type="PWROPT-TIMING" Name="top_pressing_game_timing_summary_pwropted.rpt"/>
+  <File Type="PLACE-DCP" Name="top_pressing_game_placed.dcp"/>
+  <File Type="PLACE-IO" Name="top_pressing_game_io_placed.rpt"/>
+  <File Type="PLACE-CLK" Name="top_pressing_game_clock_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL" Name="top_pressing_game_utilization_placed.rpt"/>
+  <File Type="PLACE-UTIL-PB" Name="top_pressing_game_utilization_placed.pb"/>
+  <File Type="PLACE-CTRL" Name="top_pressing_game_control_sets_placed.rpt"/>
+  <File Type="PLACE-SIMILARITY" Name="top_pressing_game_incremental_reuse_placed.rpt"/>
+  <File Type="PLACE-PRE-SIMILARITY" Name="top_pressing_game_incremental_reuse_pre_placed.rpt"/>
+  <File Type="BG-BIN" Name="top_pressing_game.bin"/>
+  <File Type="PLACE-TIMING" Name="top_pressing_game_timing_summary_placed.rpt"/>
+  <File Type="ROUTE-PWR-RPX" Name="top_pressing_game_power_routed.rpx"/>
+  <File Type="PLACE-RQA-PB" Name="top_pressing_game_rqa_placed.pb"/>
+  <File Type="POSTPLACE-PWROPT-DCP" Name="top_pressing_game_postplace_pwropt.dcp"/>
+  <File Type="BITSTR-MSK" Name="top_pressing_game.msk"/>
+  <File Type="POSTPLACE-PWROPT-TIMING" Name="top_pressing_game_timing_summary_postplace_pwropted.rpt"/>
+  <File Type="PHYSOPT-DCP" Name="top_pressing_game_physopt.dcp"/>
+  <File Type="PHYSOPT-DRC" Name="top_pressing_game_drc_physopted.rpt"/>
+  <File Type="BITSTR-RBT" Name="top_pressing_game.rbt"/>
+  <File Type="PHYSOPT-TIMING" Name="top_pressing_game_timing_summary_physopted.rpt"/>
+  <File Type="ROUTE-ERROR-DCP" Name="top_pressing_game_routed_error.dcp"/>
+  <File Type="ROUTE-DCP" Name="top_pressing_game_routed.dcp"/>
+  <File Type="ROUTE-BLACKBOX-DCP" Name="top_pressing_game_routed_bb.dcp"/>
+  <File Type="ROUTE-DRC" Name="top_pressing_game_drc_routed.rpt"/>
+  <File Type="ROUTE-DRC-PB" Name="top_pressing_game_drc_routed.pb"/>
+  <File Type="ROUTE-DRC-RPX" Name="top_pressing_game_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC" Name="top_pressing_game_methodology_drc_routed.rpt"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-RPX" Name="top_pressing_game_methodology_drc_routed.rpx"/>
+  <File Type="ROUTE-METHODOLOGY-DRC-PB" Name="top_pressing_game_methodology_drc_routed.pb"/>
+  <File Type="ROUTE-RQS-PB" Name="top_pressing_game_rqs_routed.pb"/>
+  <File Type="ROUTE-STATUS" Name="top_pressing_game_route_status.rpt"/>
+  <File Type="ROUTE-STATUS-PB" Name="top_pressing_game_route_status.pb"/>
+  <File Type="ROUTE-TIMINGSUMMARY" Name="top_pressing_game_timing_summary_routed.rpt"/>
+  <File Type="ROUTE-TIMING-PB" Name="top_pressing_game_timing_summary_routed.pb"/>
+  <File Type="ROUTE-TIMING-RPX" Name="top_pressing_game_timing_summary_routed.rpx"/>
+  <File Type="ROUTE-SIMILARITY" Name="top_pressing_game_incremental_reuse_routed.rpt"/>
+  <File Type="ROUTE-CLK" Name="top_pressing_game_clock_utilization_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW" Name="top_pressing_game_bus_skew_routed.rpt"/>
+  <File Type="ROUTE-BUS-SKEW-PB" Name="top_pressing_game_bus_skew_routed.pb"/>
+  <File Type="ROUTE-BUS-SKEW-RPX" Name="top_pressing_game_bus_skew_routed.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-DCP" Name="top_pressing_game_postroute_physopt.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-BLACKBOX-DCP" Name="top_pressing_game_postroute_physopt_bb.dcp"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING" Name="top_pressing_game_timing_summary_postroute_physopted.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-PB" Name="top_pressing_game_timing_summary_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-TIMING-RPX" Name="top_pressing_game_timing_summary_postroute_physopted.rpx"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW" Name="top_pressing_game_bus_skew_postroute_physopted.rpt"/>
+  <File Type="BG-BIT" Name="top_pressing_game.bit"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-PB" Name="top_pressing_game_bus_skew_postroute_physopted.pb"/>
+  <File Type="POSTROUTE-PHYSOPT-BUS-SKEW-RPX" Name="top_pressing_game_bus_skew_postroute_physopted.rpx"/>
+  <File Type="BITSTR-NKY" Name="top_pressing_game.nky"/>
+  <File Type="BITSTR-BMM" Name="top_pressing_game_bd.bmm"/>
+  <File Type="PDI-FILE" Name="top_pressing_game.pdi"/>
+  <File Type="BOOT-PDI-FILE" Name="top_pressing_game_soc.pdi"/>
+  <File Type="PL-PDI-FILE" Name="top_pressing_game_pld.pdi"/>
+  <File Type="RCFI_FILE" Name="top_pressing_game.rcfi"/>
+  <File Type="CFI_FILE" Name="top_pressing_game.cfi"/>
+  <File Type="RNPI_FILE" Name="top_pressing_game.rnpi"/>
+  <File Type="NPI_FILE" Name="top_pressing_game.npi"/>
+  <File Type="RBD_FILE" Name="top_pressing_game.rbd"/>
+  <File Type="BITSTR-LTX" Name="debug_nets.ltx"/>
+  <File Type="BITSTR-LTX" Name="top_pressing_game.ltx"/>
+  <File Type="BITSTR-SYSDEF" Name="top_pressing_game.sysdef"/>
+  <File Type="BG-BGN" Name="top_pressing_game.bgn"/>
+  <File Type="BG-DRC" Name="top_pressing_game.drc"/>
+  <File Type="RDI-RDI" Name="top_pressing_game.vdi"/>
+  <File Type="WBT-USG" Name="usage_statistics_webtalk.html"/>
+  <File Type="ROUTE-RQS" Name="top_pressing_game_routed.rqs"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS" Name="top_pressing_game_postroute_physopted.rqs"/>
+  <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
+  <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
+  <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
+    <Filter Type="Srcs"/>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/button_sync_debounce.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/button_sync_debounce.v"/>
+        <Attr Name="ImportTime" Val="1775580792"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/clock_divider.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/clock_divider.v"/>
+        <Attr Name="ImportTime" Val="1775580790"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/display_controller.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/display_controller.v"/>
+        <Attr Name="ImportTime" Val="1775580839"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/game_fsm.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/game_fsm.v"/>
+        <Attr Name="ImportTime" Val="1775580872"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/reaction_timer.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/reaction_timer.v"/>
+        <Attr Name="ImportTime" Val="1775580815"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/round_delay_generator.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/round_delay_generator.v"/>
+        <Attr Name="ImportTime" Val="1775580813"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/score_manager.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/score_manager.v"/>
+        <Attr Name="ImportTime" Val="1775580837"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/seven_seg_decoder.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/seven_seg_decoder.v"/>
+        <Attr Name="ImportTime" Val="1775580810"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/winner_detector.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/winner_detector.v"/>
+        <Attr Name="ImportTime" Val="1775580832"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/imports/project_1/top_pressing_game.v">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/top_pressing_game.v"/>
+        <Attr Name="ImportTime" Val="1775580883"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="DesignMode" Val="RTL"/>
+      <Option Name="TopModule" Val="top_pressing_game"/>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
+    <Filter Type="Constrs"/>
+    <File Path="$PSRCDIR/constrs_1/imports/project_1/pins.xdc">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/pins.xdc"/>
+        <Attr Name="ImportTime" Val="1775580946"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="ConstrsType" Val="XDC"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <File Path="$PSRCDIR/utils_1/imports/synth_1/top_pressing_game.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedInSteps" Val="synth_1"/>
+        <Attr Name="AutoDcp" Val="1"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2023"/>
+    <Step Id="init_design"/>
+    <Step Id="opt_design"/>
+    <Step Id="power_opt_design"/>
+    <Step Id="place_design"/>
+    <Step Id="post_place_power_opt_design"/>
+    <Step Id="phys_opt_design"/>
+    <Step Id="route_design"/>
+    <Step Id="post_route_phys_opt_design"/>
+    <Step Id="write_bitstream"/>
+  </Strategy>
+</GenRun>

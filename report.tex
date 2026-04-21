@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+
+% ----- Packages -----
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[colorlinks=true, linkcolor=navyblue, urlcolor=tealaccent]{hyperref}
+
+% ----- Color Definitions -----
+\definecolor{navyblue}{RGB}{10, 45, 95}
+\definecolor{tealaccent}{RGB}{20, 140, 140}
+\definecolor{graybg}{RGB}{245, 245, 245}
+\definecolor{darkgray}{RGB}{80, 80, 80}
+
+% ----- Styling -----
+\titleformat{\section}{\color{navyblue}\Large\bfseries}{\thesection}{1em}{}[\vspace{-0.5em}\color{navyblue}\rule{\textwidth}{0.8pt}]
+\titleformat{\subsection}{\color{tealaccent}\large\bfseries}{\thesubsection}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% ----- Document Begins -----
+\begin{document}
+
+% ==========================================
+% 1. COVER PAGE
+% ==========================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    
+    \includegraphics[width=0.45\textwidth]{cover.png} \\[1.5cm]
+    
+    {\Huge \bfseries \textcolor{navyblue}{FPGA Pressing Game} \par}
+    \vspace{0.4cm}
+    {\Large \bfseries \textcolor{tealaccent}{4-Player Reaction-Time System} \par}
+    
+    \vspace{1.5cm}
+    {\large \textbf{Course Name:} Digital System Design \par}
+    \vspace{0.2cm}
+    {\large \textbf{Project Phase Report} \par}
+    \vspace{1.5cm}
+
+    {\large \bfseries Submitted By: \par}
+    \vspace{0.4cm}
+    \begin{tabular}{r l}
+        \textbf{Asif Rahman} & Roll: 2007044 \\
+        \textbf{Hemayetul Islam Jami} & Roll: 2007047 \\
+    \end{tabular}
+
+    \vfill
+    {\large Department of Computer Science and Engineering \par}
+    \vspace{0.2cm}
+    {\large Khulna University of Engineering \& Technology \par}
+    \vspace{0.4cm}
+    % {\large February 24, 2026 \par}
+    {\large \textcolor{darkgray}{\today} \par}
+\end{titlepage}
+
+\newpage
+
+% ==========================================
+% 2. INTRODUCTION
+% ==========================================
+\section{Introduction}
+The FPGA Pressing Game is a dynamic, 4-player reaction-time measurement system designed for hardware implementation. The core purpose of the project is to fairly and accurately test player reflexes. Upon pressing the start button, the system initiates a pseudo-random wait delay, followed immediately by a visual ``GO'' signal. Players race to press their assigned mechanical push-button, and the system precisely determines the absolute first input, resolving ties deterministically. 
+
+The project utilizes modular, synchronous Register-Transfer Level (RTL) logic design. The hardware-based approach ensures that reaction measurements and winner detection are tied directly to the system clock, bypassing the unpredictable software overhead found in traditional microprocessors.
+
+% ==========================================
+% 3. PROJECT OVERVIEW / PROGRESS SO FAR
+% ==========================================
+\section{Project Overview}
+The system architecture revolves around isolated modules controlling specific functions—such as timing generation, input debouncing, numeric scoring, and display multiplexing—orchestrated by a master Finite State Machine (FSM). 
+
+Up to the current stage of development, the core RTL modules and top-level integration have been fully designed and logically implemented in Verilog. Functional verification has been conducted using Vivado behavioral simulations. The system successfully generates pseudo-random delays, debounces noisy button inputs, evaluates the winning player without incurring metastability, increments scores, and routes the BCD score values to a 7-segment display logic controller. Constraints for target Artix-7 implementation have also been drafted.
+
+% ==========================================
+% 4. SYSTEM FLOW CHART
+% ==========================================
+\section{System Flow Chart}
+The following flowchart visually illustrates the primary game loop managed by the master FSM.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.8cm and 1.2cm,
+        base/.style={draw=navyblue, fill=graybg, thick, align=center, rounded corners, inner sep=2mm, text width=2.4cm},
+        line/.style={draw, thick, -{Latex[length=2.5mm]}, navyblue}
+    ]
+    
+    % Vertices
+    \node (idle) [base] {\textbf{IDLE}};
+    \node (prep) [base, below=of idle] {\textbf{PREPARE} \\ \scriptsize Reset \& Gen};
+    \node (wait) [base, below=of prep] {\textbf{WAIT DELAY}};
+    \node (go) [base, below=of wait] {\textbf{GO SIGNAL} \\ \scriptsize Timer ON};
+    \node (eval) [base, below=of go] {\textbf{DETECT} \\ \scriptsize Latch Winner};
+    \node (score) [base, right=of eval] {\textbf{UPDATE} \\ \scriptsize Score};
+    \node (done) [base, right=of score] {\textbf{DONE} \\ \scriptsize Result};
+    \node (fault) [base, fill=red!10, draw=red!80, right=2cm of wait] {\textbf{FAULT} \\ \scriptsize Early Press};
+
+    % Edges
+    \path [line] (idle) -- node[right, font=\scriptsize] {Start} (prep);
+    \path [line] (prep) -- (wait);
+    
+    \path [line] (wait) -- node[above, font=\scriptsize] {Early Press} (fault);
+    \path [line] (wait) -- node[right, font=\scriptsize] {Delay Done} (go);
+    \path [line] (go) -- node[right, font=\scriptsize] {Valid Press} (eval);
+    \path [line] (eval) -- (score);
+    \path [line] (score) -- (done);
+    
+    \path [line] (fault.east) -- +(0.4,0) |- node[right, font=\scriptsize, pos=0.25] {Start} (prep.east);
+    \path [line] (done.east) -- +(0.4,0) |- node[right, font=\scriptsize, pos=0.25] {Start} (prep.east);
+
+    \end{tikzpicture}
+    \caption{Logical execution flow of a Pressing Game round.}
+\end{figure}
+
+\newpage
+
+% ==========================================
+% 5. CORE PROCESSING ARCHITECTURE
+% ==========================================
+\section{Processing Architecture}
+The diagram below maps the hardware processing topology. Due to the ASIC-style logic design, there is no generic Arithmetic Logic Unit (ALU). Instead, customized datapath networks and controllers handle individual workloads concurrently.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1cm and 1cm,
+        module/.style={rectangle, draw=navyblue, fill=white, thick, align=center, rounded corners, minimum height=1.2cm, text width=2.4cm, font=\scriptsize},
+        ext/.style={rectangle, draw=darkgray, fill=graybg, thick, align=center, minimum height=1.2cm, text width=1.5cm, font=\scriptsize},
+        line/.style={draw, thick, -{Latex[length=2mm]}, navyblue}
+    ]
+
+    % Row 2 (Middle)
+    \node (btns) [ext] {P1-P4\\Buttons};
+    \node (debounce) [module, right=0.8cm of btns] {Button Sync\\\& Debounce};
+    \node (fsm) [module, draw=tealaccent, fill=tealaccent!5, right=1.2cm of debounce] {Game FSM \\ (Master)};
+    \node (score) [module, right=1.2cm of fsm] {Score Manager};
+
+    % Row 1 (Top)
+    \node (clk) [ext, above=of btns] {Sys Clock};
+    \node (clkdiv) [module, right=0.8cm of clk] {Clock Divider};
+    \node (delay) [module, above=of fsm] {Round Delay\\Generator};
+    \node (timer) [module, above=of score] {Reaction Timer};
+    
+    % Row 3 (Bottom)
+    \node (winner) [module, below=of fsm] {Winner\\Detector};
+    \node (disp) [module, below=of score] {Display\\Controller};
+    \node (sevenseg) [ext, below=0.6cm of disp] {7-Segment\\Displays};
+
+    % Connections
+    \path [line] (clk) -- (clkdiv);
+    \path [line] (btns) -- (debounce);
+    
+    \path [line] (clkdiv) -- node[above, font=\tiny] {1kHz} (delay);
+    \path [line, rounded corners=2mm] (clkdiv.north) -- ++(0, 0.6) -| node[pos=0.25, above, font=\tiny] {500Hz} ([xshift=0.8cm]disp.east) -- (disp.east);
+    
+    \path [line] (debounce) -- node[above, font=\tiny] {Pulses} (fsm);
+    \path [line] (debounce.south) |- node[below, font=\tiny, pos=0.75] {Pulses} (winner.west);
+    
+    \path [line] ([xshift=-0.3cm]fsm.north) -- node[left, font=\tiny] {Enable} ([xshift=-0.3cm]delay.south);
+    \path [line] ([xshift=0.3cm]delay.south) -- node[right, font=\tiny] {Done} ([xshift=0.3cm]fsm.north);
+    
+    \path [line] (fsm.north east) -- node[below right, font=\tiny] {Timer En} (timer.south west);
+    \path [line] (fsm) -- node[right, font=\tiny] {GO Sig} (winner);
+    \path [line] (fsm) -- node[above, font=\tiny] {Update} (score);
+    
+    \path [line] (winner.north east) -- node[above left, font=\tiny] {Winner ID} (score.south west);
+    \path [line] (score) -- node[right, font=\tiny] {Scores} (disp);
+    \path [line] (disp) -- node[right, font=\tiny] {Cathodes} (sevenseg);
+
+    \end{tikzpicture}
+    \caption{Core Processing Architecture representing signal flow between independent hardware modules.}
+\end{figure}
+
+% ==========================================
+% 6. MODULE & FILE SUMMARY
+% ==========================================
+\section{Module and File Summary}
+The architecture heavily relies on a hierarchical structure. Below is a breakdown of the Verilog implementation files.
+
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+\begin{tabularx}{\textwidth}{|>{\hsize=0.8\hsize\bfseries\color{navyblue}}X | >{\hsize=1.2\hsize}X |}
+\hline
+\rowcolor{graybg}
+Module Name & Details \\
+\hline
+clock\_divider & 
+    Sets up simulation-friendly enable pulses bypassing clock-domain risks. \par
+    \textbf{Signals:} \texttt{clk}, \texttt{rst} $\rightarrow$ \texttt{tick\_1khz}, \texttt{tick\_500hz} (Regs: \texttt{count\_1khz}) \\
+\hline
+button\_sync\_debounce & 
+    Prevents metastability using 2-stage flip-flops and rejects mechanical bounce. \par
+    \textbf{Signals:} \texttt{btn\_in} $\rightarrow$ \texttt{btn\_pulse} (Regs: \texttt{sync\_0}, \texttt{debounce\_counter}) \\
+\hline
+round\_delay\_generator & 
+    Provides a variable, pseudo-random delay period for the ``wait'' state. \par
+    \textbf{Signals:} \texttt{load\_delay}, \texttt{timer\_en} $\rightarrow$ \texttt{delay\_done} (Regs: \texttt{lfsr\_counter}) \\
+\hline
+game\_fsm & 
+    Acts as the master processing state controller ensuring rules and faults. \par
+    \textbf{Signals:} \texttt{delay\_done}, \texttt{btn\_pulses} $\rightarrow$ \texttt{go\_signal}, \texttt{timer\_en} (State Reg) \\
+\hline
+winner\_detector & 
+    Traps the very first asserted button pulse and establishes fixed-priority on ties. \par
+    \textbf{Signals:} \texttt{btn\_pulses} $\rightarrow$ \texttt{winner\_id[1:0]}, \texttt{press\_detected} \\
+\hline
+score\_manager & 
+    Houses four distinct decimal counters (0-9) bridging winner detection to UI. \par
+    \textbf{Signals:} \texttt{update\_score}, \texttt{winner\_id} $\rightarrow$ \texttt{score\_p1\dots p4[3:0]} \\
+\hline
+display\_controller & 
+    Cycles actively between players to project scores onto a multiplexed display. \par
+    \textbf{Signals:} \texttt{tick\_500hz}, \texttt{scores[3:0]} $\rightarrow$ \texttt{anode[3:0]}, \texttt{current\_hex} \\
+\hline
+seven\_seg\_decoder & 
+    Combinational look-up block converting hex decimals to cathode lines. \par
+    \textbf{Signals:} \texttt{hex\_in[3:0]} $\rightarrow$ \texttt{seg\_out[6:0]} \\
+\hline
+top\_pressing\_game & 
+    Higher-level wrapper that instantiates, links, and exposes IOs to the FPGA. \par
+    \textbf{Signals:} \texttt{sys\_clk}, \texttt{start\_btn}, \texttt{p\_btn[3:0]} $\rightarrow$ \texttt{anode\_out}, \texttt{seg\_out} \\
+\hline
+\end{tabularx}
+\end{center}
+
+% ==========================================
+% 7. CURRENT STATUS AND REMAINING WORK
+% ==========================================
+\section{Current Status and Remaining Work}
+The fundamental Verilog processing logic, simulation validations, and structural file partitioning have been successfully achieved up to this stage. What remains before final completion is the physical synthesis tuning on the destination Artix-7 board and final hardware pin location mapping verification.
+
+% ==========================================
+% 8. CONCLUSION
+% ==========================================
+\section{Conclusion}
+The FPGA Pressing Game stands as a robust exercise in applied digital logic, merging precise timing mechanisms with interactive state-machine engineering. By strictly adhering to synchronous hardware design principles, the current architecture secures highly reliable reaction measurements unaffected by operational noise or software lags, successfully bringing the conceptual multi-player reaction game close to full hardware realization.
+
+\end{document}

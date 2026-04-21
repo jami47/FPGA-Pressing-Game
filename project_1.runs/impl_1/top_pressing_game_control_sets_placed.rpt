@@ -1,0 +1,87 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
+| Date         : Fri Apr 10 23:08:21 2026
+| Host         : Jami running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file top_pressing_game_control_sets_placed.rpt
+| Design       : top_pressing_game
+| Device       : xc7a35ti
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |     9 |
+|    Minimum number of control sets                        |     9 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    34 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |     9 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |     5 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     0 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     4 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |               5 |            4 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |             177 |           60 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |              48 |           12 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+-----------------------------------------+----------------------------------------+------------------+----------------+--------------+
+|  Clock Signal  |              Enable Signal              |            Set/Reset Signal            | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+-----------------------------------------+----------------------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG | fsm_inst/E[0]                           | rst_sync                               |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | fsm_inst/winner_id_reg[1]_0[0]          | rst_sync                               |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | fsm_inst/winner_id_reg[1][0]            | rst_sync                               |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | fsm_inst/winner_id_reg[1]_1[0]          | rst_sync                               |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG |                                         |                                        |                4 |              5 |         1.25 |
+|  clk_IBUF_BUFG |                                         | clk_div_inst/count_500hz[0]_i_1_n_0    |                5 |             18 |         3.60 |
+|  clk_IBUF_BUFG |                                         | delay_gen_inst/lfsr_counter[0]_i_1_n_0 |                7 |             28 |         4.00 |
+|  clk_IBUF_BUFG | delay_gen_inst/delay_counter[0]_i_1_n_0 | rst_sync                               |                8 |             32 |         4.00 |
+|  clk_IBUF_BUFG |                                         | rst_sync                               |               48 |            131 |         2.73 |
++----------------+-----------------------------------------+----------------------------------------+------------------+----------------+--------------+
+
+
