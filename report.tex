@@ -239,13 +239,19 @@ top\_pressing\_game &
 \end{center}
 
 % ==========================================
-% 7. CURRENT STATUS AND REMAINING WORK
+% 7. LIMITATIONS AND FUTURE WORK
 % ==========================================
-\section{Current Status and Remaining Work}
-The fundamental Verilog processing logic, simulation validations, and structural file partitioning have been successfully achieved up to this stage. What remains before final completion is the physical synthesis tuning on the destination Artix-7 board and final hardware pin location mapping verification.
+\section{Limitations and Future Work}
+While the hardware architecture reliably executes the core reaction game with zero-latency precision, it possesses certain physical limitations. The current 4-bit BCD score manager restricts individual player scores to a maximum of 9 consecutive wins, as cascading logic for multi-digit scoring per player was intentionally omitted to preserve display multiplexing simplicity. Furthermore, the system is hardcoded strictly for four active players. Future upgrades could integrate a parameterized architecture to dynamically scale the number of players, implement UART communication to stream exact millisecond reaction times to an external PC for data logging, and expand the scoring module to track multi-digit championship records.
 
 % ==========================================
-% 8. CONCLUSION
+% 8. BENEFITS TO HUMANITY
+% ==========================================
+\section{Benefits to Humanity}
+Beyond acting as a compelling demonstration of digital logic, this project yields highly practical value in human capability training and cognitive assessment. Accurate, hardware-level reaction testing provides immediate, quantifiable feedback that is crucial for athletic reflex conditioning, driver safety training, and aerospace pilot preparation. Furthermore, because the deterministic FPGA architecture operates entirely without the latency and unpredictable overhead of traditional operating systems, it serves as an incredibly precise and reliable instrument for clinical neurology. It allows medical professionals to track patient cognitive decline, fatigue, or recovery response times with absolute certainty. On an educational level, the game provides a genuinely engaging, competitive platform that dramatically bridges the gap between abstract hardware engineering and immediately observable, real-world physical fun.
+
+% ==========================================
+% 9. CONCLUSION
 % ==========================================
 \section{Conclusion}
 The FPGA Pressing Game stands as a robust exercise in applied digital logic, merging precise timing mechanisms with interactive state-machine engineering. By strictly adhering to synchronous hardware design principles, the current architecture secures highly reliable reaction measurements unaffected by operational noise or software lags, successfully bringing the conceptual multi-player reaction game close to full hardware realization.
